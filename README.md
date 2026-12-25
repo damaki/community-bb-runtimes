@@ -69,7 +69,7 @@ To use these runtimes (using the `light_tasking_stm32g4xx` runtime as an example
 
 ## What is a runtime?
 
-The runtime is a library of that implements the low-level support routines that
+The runtime is a library that implements the low-level support routines that
 Ada code depends on during execution, such as:
  * exception handling;
  * multitasking;
