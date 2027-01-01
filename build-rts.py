@@ -24,6 +24,10 @@ class ArmV7MArch_Patched(arm.cortexm.ArmV7MArch):
         self.remove_source("s-bbbosu.adb")
         self.add_gnarl_sources("stm32g4_src/s-bbbosu.adb")
 
+        # Use our patched version of s-bcpcst.adb which includes a fix for
+        # https://github.com/AdaCore/bb-runtimes/issues/84
+        self.remove_source("s-bcpcst.adb")
+        self.add_gnarl_sources("common_src/s-bcpcst__pendsv.adb")
 
 # Use our own version of _copy that creates missing subdirectories in the
 # destination file path. This allows files to be installed in subdirectories
@@ -286,7 +290,7 @@ class NRF52(arm.cortexm.ArmV7MTarget):
         self.add_gnarl_sources(
             "nrf52_src/s-bbpara.ads",
             "nrf52_src/s-bbbosu.adb",
-            "src/s-bcpcst__pendsv.adb",
+            "common_src/s-bcpcst__pendsv.adb",
         )
 
         # Don't warn about RAM sections having RWX permissions. Execute
@@ -458,7 +462,7 @@ class NRF54LApp(arm.cortexm.CortexM33F):
             "src/s-bbcpsp__cortexm.ads",
             "src/s-bbsumu__generic.adb",
             "src/s-bcpcst__armvXm.ads",
-            "src/s-bcpcst__pendsv.adb",
+            "common_src/s-bcpcst__pendsv.adb",
         )
 
         # Add a-intnam.ads variants under their own subdirectories under gnarl
@@ -555,6 +559,11 @@ class Stm32F0(arm.cortexm.CortexM0CommonArchSupport):
             "stm32f0_src/s-bbpara.ads",
             "stm32f0_src/s-bbbopa.ads",
         )
+
+        # Use a patched version of s-bcpcst.adb that includes a fix for
+        # https://github.com/AdaCore/bb-runtimes/issues/84
+        self.remove_source("s-bcpcst.adb")
+        self.add_gnarl_sources("common_src/s-bcpcst__pendsv.adb")
 
         for device in [
             "F030",
@@ -670,7 +679,7 @@ class Stm32G0(arm.cortexm.CortexM0P):
 
         self.add_gnarl_sources(
             "src/s-bbbosu__armv6m.adb",
-            "src/s-bcpcst__pendsv.adb",
+            "common_src/s-bcpcst__pendsv.adb",
         )
 
         for device in ["g0x0", "g0x1"]:

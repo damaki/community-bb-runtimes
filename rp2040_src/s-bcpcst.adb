@@ -140,8 +140,10 @@ package body System.BB.CPU_Primitives.Context_Switch_Trigger is
               "stm  r3, {r4-r12}"     & NL) & -- Save context
 
          "ldr  r3, =first_thread_table" & NL &
+         "cpsid i" & NL &
          "ldr  r3, [r3, r0]" & NL & -- Load address of new context
          "str  r3, [r2, r0]" & NL & -- Update __gnat_running_thread_table
+         "cpsie i" & NL &
 
          --  Load R4-R11 and PSP (stored in R12) from the new context buffer
          (if Is_ARMv6m then
